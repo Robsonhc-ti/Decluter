@@ -1,13 +1,38 @@
 {% extends "base_app.html" %}
+{% load static ui_tags %}
 
 {% block title %}{{ cronograma.nome }} — Decluter{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'cronogramas/cronogramas.css' %}">
+{% endblock %}
 
 {% block content %}
 <header class="cronograma-cabecalho">
     <a href="{% url 'cronogramas:lista' %}">&larr; Cronogramas</a>
-    <h1>{{ cronograma.nome }}</h1>
+    <h1 class="cronograma-titulo" style="--cor-cronograma: {{ cronograma|cor_cronograma }}">{{ cronograma.nome }}</h1>
     <p>Tema: {{ cronograma.tema }} · {{ cronograma.get_nivel_display }} · {{ cronograma.tempo_por_dia }} por dia</p>
 </header>
+
+<form method="post" action="{% url 'cronogramas:cor' cronograma.pk %}" class="cronograma-cor-form">
+    {% csrf_token %}
+    <fieldset class="cronograma-cor">
+        <legend>Cor do cronograma</legend>
+        <label class="cronograma-cor-opcao">
+            <input type="radio" name="cor" value="" {% if not cronograma.cor %}checked{% endif %}>
+            <span>Automática</span>
+        </label>
+        {% for cor, nome in opcoes_paleta %}
+        <label class="cronograma-cor-opcao cronograma-cor-opcao--tom">
+            <input type="radio" name="cor" value="{{ cor }}" {% if cronograma.cor == cor %}checked{% endif %}>
+            <span class="cronograma-cor-bolinha" style="--cor-opcao: {{ cor }}" aria-hidden="true"></span>
+            <span class="cronograma-sr-only">{{ nome }}</span>
+        </label>
+        {% endfor %}
+    </fieldset>
+    <button class="btn-secondary" type="submit">Salvar cor</button>
+</form>
 
 {% if cronograma.status == "gerando" %}
 <section class="cronograma-gerando" aria-live="polite">
@@ -38,7 +63,7 @@
         <h3>{{ grupo.grouper|date:"l, d/m/Y" }}</h3>
         <ul>
             {% for sessao in grupo.list %}
-            <li class="sessao">
+            <li class="sessao" style="--cor-cronograma: {{ cronograma|cor_cronograma }}">
                 <form method="post" action="{% url 'cronogramas:sessao_alternar' sessao.pk %}">
                     {% csrf_token %}
                     <input type="hidden" name="next" value="{% url 'cronogramas:detalhe' cronograma.pk %}">

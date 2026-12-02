@@ -3,6 +3,8 @@ import re
 
 from django import template
 
+from cronogramas.cores import cor_do_cronograma
+
 register = template.Library()
 
 _CORES_PASTEL = (
@@ -22,6 +24,11 @@ def cor_do_nome(valor):
     nome = str(valor or "")
     indice = hashlib.sha256(nome.encode("utf-8")).digest()[0] % len(_CORES_PASTEL)
     return f"var(--color-pastel-{_CORES_PASTEL[indice]})"
+
+
+@register.filter
+def cor_cronograma(cronograma):
+    return cor_do_cronograma(cronograma)
 
 
 @register.filter

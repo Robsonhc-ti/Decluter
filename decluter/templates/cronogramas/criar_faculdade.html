@@ -1,6 +1,12 @@
 {% extends "base_app.html" %}
+{% load static %}
 
 {% block title %}Cronograma de faculdade — Decluter{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'cronogramas/cronogramas.css' %}">
+{% endblock %}
 
 {% block content %}
 {% if messages %}
@@ -20,7 +26,12 @@
 <form method="post" class="cronograma-form"
       onsubmit="var b=this.querySelector('button[type=submit]'); b.disabled=true; b.textContent='Pesquisando e gerando (pode levar até 1 minuto)...';">
     {% csrf_token %}
-    {{ form.as_p }}
+    {% for campo in form %}
+        {% if campo.name != "cor" %}
+        <p>{{ campo.label_tag }} {{ campo }} {{ campo.errors }}</p>
+        {% endif %}
+    {% endfor %}
+    {% include "cronogramas/partials/seletor_cor.html" %}
     <button type="submit">Gerar cronograma</button>
 </form>
 

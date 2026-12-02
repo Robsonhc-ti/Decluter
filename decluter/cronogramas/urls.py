@@ -16,6 +16,7 @@ urlpatterns = [
         views.tentar_novamente_view,
         name="tentar_novamente",
     ),
+    path("cronogramas/<uuid:pk>/cor/", views.cor_view, name="cor"),
     path("cronogramas/<uuid:pk>/", views.detalhe_view, name="detalhe"),
     path(
         "cronogramas/sessoes/<uuid:pk>/alternar/",

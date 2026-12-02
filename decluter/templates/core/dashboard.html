@@ -1,11 +1,12 @@
 ﻿{% extends "base_app.html" %}
-{% load static %}
+{% load static ui_tags %}
 
 {% block title %}Início — Decluter{% endblock %}
 
 {% block extra_css %}
 {{ block.super }}
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'cronogramas/cronogramas.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -19,7 +20,7 @@
         {% if sessoes_hoje %}
         <ul>
             {% for sessao in sessoes_hoje %}
-            <li>
+            <li class="dash-study-session" style="--cor-cronograma: {{ sessao.etapa.cronograma|cor_cronograma }}">
                 <form method="post" action="{% url 'cronogramas:sessao_alternar' sessao.pk %}">
                     {% csrf_token %}
                     <input type="hidden" name="next" value="{% url 'dashboard' %}">
@@ -30,6 +31,7 @@
                             aria-label="Marcar {{ sessao.etapa.titulo }} como concluída"
                             onchange="this.form.submit()"
                         >
+                        <span class="dash-study-color" aria-hidden="true"></span>
                         {{ sessao.etapa.titulo }} — {{ sessao.etapa.cronograma.nome }} —
                         {{ sessao.minutos }} minutos
                     </label>

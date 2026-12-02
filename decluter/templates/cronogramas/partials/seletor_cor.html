@@ -1,0 +1,27 @@
+<fieldset class="cronograma-cor">
+    <legend>Cor do cronograma</legend>
+    <label class="cronograma-cor-opcao">
+        <input
+            type="radio"
+            name="cor"
+            value=""
+            id="id_cor_automatica"
+            {% if not form.cor.value %}checked{% endif %}
+        >
+        <span>Automática</span>
+    </label>
+    {% for cor, nome in opcoes_paleta %}
+    <label class="cronograma-cor-opcao cronograma-cor-opcao--tom">
+        <input
+            type="radio"
+            name="cor"
+            value="{{ cor }}"
+            id="id_cor_{{ forloop.counter }}"
+            {% if form.cor.value == cor %}checked{% endif %}
+        >
+        <span class="cronograma-cor-bolinha" style="--cor-opcao: {{ cor }}" aria-hidden="true"></span>
+        <span class="cronograma-sr-only">{{ nome }}</span>
+    </label>
+    {% endfor %}
+    {{ form.cor.errors }}
+</fieldset>

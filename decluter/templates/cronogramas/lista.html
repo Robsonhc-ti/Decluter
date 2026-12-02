@@ -1,6 +1,12 @@
-﻿{% extends "base_app.html" %}
+{% extends "base_app.html" %}
+{% load static ui_tags %}
 
 {% block title %}Cronogramas — Decluter{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'cronogramas/cronogramas.css' %}">
+{% endblock %}
 
 {% block content %}
 {% if messages %}
@@ -28,7 +34,7 @@
 {% if cronogramas %}
     <div class="cronograma-lista">
         {% for c in cronogramas %}
-        <div class="cronograma-card">
+        <div class="cronograma-card" style="--cor-cronograma: {{ c|cor_cronograma }}">
             <a class="cronograma-nome" href="{% url 'cronogramas:detalhe' c.pk %}">{{ c.nome }}</a>
             <div class="cronograma-info">{{ c.tema }} — {{ c.get_nivel_display }}</div>
             {% if c.status == "gerando" %}

@@ -35,6 +35,7 @@ class Cronograma(ModeloBase):
     instituicao = models.CharField(max_length=200, blank=True)
     curso = models.CharField(max_length=200, blank=True)
     fontes = models.JSONField(default=list, blank=True)
+    cor = models.CharField(max_length=7, blank=True, default="")
     status = models.CharField(
         max_length=10,
         choices=Status.choices,

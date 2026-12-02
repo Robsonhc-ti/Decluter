@@ -12,6 +12,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from .agenda import replanejar_atrasos, sincronizar_etapa
 from .catalogo import buscar_sugestoes
+from .cores import OPCOES_PALETA, PALETA
 from .forms import CronogramaForm, EnemForm, FaculdadeForm
 from .models import Cronograma, EtapaCronograma, SessaoEstudo
 from .services import MENSAGEM_FALHA_GERACAO
@@ -102,7 +103,10 @@ def criar_view(request):
     else:
         form = CronogramaForm()
 
-    return render(request, "cronogramas/criar.html", {"form": form})
+    return render(request, "cronogramas/criar.html", {
+        "form": form,
+        "opcoes_paleta": OPCOES_PALETA,
+    })
 
 
 @login_required
@@ -124,7 +128,10 @@ def criar_faculdade_view(request):
     else:
         form = FaculdadeForm()
 
-    return render(request, "cronogramas/criar_faculdade.html", {"form": form})
+    return render(request, "cronogramas/criar_faculdade.html", {
+        "form": form,
+        "opcoes_paleta": OPCOES_PALETA,
+    })
 
 
 @login_required
@@ -141,7 +148,10 @@ def criar_enem_view(request):
     else:
         form = EnemForm()
 
-    return render(request, "cronogramas/criar_enem.html", {"form": form})
+    return render(request, "cronogramas/criar_enem.html", {
+        "form": form,
+        "opcoes_paleta": OPCOES_PALETA,
+    })
 
 
 @login_required
@@ -216,7 +226,23 @@ def detalhe_view(request, pk):
         "sessoes": sessoes,
         "total": len(etapas),
         "concluidas": sum(1 for etapa in etapas if etapa.concluida),
+        "opcoes_paleta": OPCOES_PALETA,
     })
+
+
+@login_required
+@require_POST
+def cor_view(request, pk):
+    cronograma = get_object_or_404(
+        Cronograma,
+        pk=pk,
+        usuario=request.user,
+    )
+    cor = request.POST.get("cor", "")
+    if cor == "" or cor in PALETA:
+        cronograma.cor = cor
+        cronograma.save(update_fields=["cor", "atualizado_em"])
+    return redirect("cronogramas:detalhe", pk=cronograma.pk)
 
 
 @login_required
