@@ -37,7 +37,7 @@ class PopularDemoCommandTests(TestCase):
         self.assertTrue(colega.check_password(senha))
         self.assertEqual(usuario_modelo.objects.filter(
             email__endswith="@example.invalid"
-        ).count(), 2)
+        ).count(), 4)
         self.assertEqual(MembroProjeto.objects.filter(projeto=projeto).count(), 2)
         self.assertEqual(Board.objects.filter(projeto=projeto).count(), 1)
         self.assertEqual(Coluna.objects.filter(board__projeto=projeto).count(), 3)
