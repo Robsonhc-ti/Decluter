@@ -335,3 +335,35 @@ class CronogramaViewsTests(TestCase):
         resposta = self.client.get(reverse("cronogramas:lista"))
 
         self.assertContains(resposta, "Gerando...")
+
+    def test_lista_vincula_cronogramas_em_todos_os_status(self):
+        cronogramas = [
+            self.cronograma,
+            self.criar_cronograma(
+                self.dono,
+                nome="Plano em geração",
+                status=Cronograma.Status.GERANDO,
+            ),
+            self.criar_cronograma(
+                self.dono,
+                nome="Plano com erro",
+                status=Cronograma.Status.FALHOU,
+            ),
+        ]
+
+        resposta = self.client.get(reverse("cronogramas:lista"))
+
+        for cronograma in cronogramas:
+            with self.subTest(status=cronograma.status):
+                detalhe_url = reverse(
+                    "cronogramas:detalhe",
+                    args=[cronograma.pk],
+                )
+                self.assertContains(
+                    resposta,
+                    (
+                        f'<a class="cronograma-nome" href="{detalhe_url}">'
+                        f"{cronograma.nome}</a>"
+                    ),
+                    html=True,
+                )

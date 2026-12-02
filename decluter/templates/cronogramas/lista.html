@@ -29,7 +29,7 @@
     <div class="cronograma-lista">
         {% for c in cronogramas %}
         <div class="cronograma-card">
-            <div class="cronograma-nome">{{ c.nome }}</div>
+            <a class="cronograma-nome" href="{% url 'cronogramas:detalhe' c.pk %}">{{ c.nome }}</a>
             <div class="cronograma-info">{{ c.tema }} — {{ c.get_nivel_display }}</div>
             {% if c.status == "gerando" %}
             <p class="cronograma-status">Gerando...</p>
