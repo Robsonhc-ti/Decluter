@@ -5,6 +5,7 @@
         <img src="{% static 'img/logo-decluter.png' %}" alt="Decluter — Organização e Conhecimento">
     </a>
 </div>
+<p class="sidebar-greeting">Olá, {{ request.user.nome_exibicao }}</p>
 
 <nav class="sidebar-nav" aria-label="Navegação principal">
     <a href="{% url 'dashboard' %}" class="sidebar-item{% if current_name == 'dashboard' %} active{% endif %}"{% if current_name == 'dashboard' %} aria-current="page"{% endif %}>

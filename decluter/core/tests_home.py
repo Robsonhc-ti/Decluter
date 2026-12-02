@@ -33,7 +33,7 @@ class HomePublicaTests(TestCase):
 
         self.assertEqual(resposta.status_code, 200)
         self.assertTemplateUsed(resposta, "core/dashboard.html")
-        self.assertContains(resposta, "Olá, aluno")
+        self.assertContains(resposta, "Olá, Aluno")
         self.assertNotContains(
             resposta,
             "Organize seus estudos e trabalhos em só um lugar",

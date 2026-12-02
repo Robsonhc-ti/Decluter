@@ -13,10 +13,10 @@ from projetos.models import MembroProjeto, Projeto
 
 
 CONTAS_DEMO = (
-    ("principal", "demo.aluno@example.invalid", "demo_aluno", "Lia"),
-    ("colega", "demo.colega@example.invalid", "demo_colega", "Noah"),
-    ("amiga", "demo.amiga@example.invalid", "demo_amiga", "Iris"),
-    ("colega_extra", "demo.colega2@example.invalid", "demo_colega2", "Teo"),
+    ("principal", "demo.aluno@example.invalid", "Lia"),
+    ("colega", "demo.colega@example.invalid", "Noah"),
+    ("amiga", "demo.amiga@example.invalid", "Iris"),
+    ("colega_extra", "demo.colega2@example.invalid", "Teo"),
 )
 
 
@@ -42,30 +42,32 @@ class Command(BaseCommand):
                 self._apagar_dados_demo()
 
             usuarios = {
-                chave: self._obter_usuario(email, username, nome, senha)
-                for chave, email, username, nome in CONTAS_DEMO
+                chave: self._obter_usuario(email, nome, senha)
+                for chave, email, nome in CONTAS_DEMO
             }
             self._obter_projetos(usuarios)
             self._obter_cronogramas(usuarios["principal"])
 
         self.stdout.write("Dados de demonstração preparados.")
         self.stdout.write("Contas de demonstração:")
-        for _, email, _, _ in CONTAS_DEMO:
+        for _, email, _ in CONTAS_DEMO:
             self.stdout.write(email)
         self.stdout.write("A senha de todas as contas vem da variável DEMO_PASSWORD.")
 
     @staticmethod
     def _apagar_dados_demo():
         usuario_modelo = get_user_model()
-        emails = [email for _, email, _, _ in CONTAS_DEMO]
+        emails = [email for _, email, _ in CONTAS_DEMO]
         usuarios = usuario_modelo.objects.filter(email__in=emails)
         Projeto.objects.filter(criador__in=usuarios).delete()
         Cronograma.objects.filter(usuario__in=usuarios).delete()
         usuarios.delete()
 
     @staticmethod
-    def _obter_usuario(email, username, nome, senha):
+    def _obter_usuario(email, nome, senha):
         usuario_modelo = get_user_model()
+        email = email.strip().lower()
+        username = usuario_modelo.objects.username_para_email(email)
         usuario, _ = usuario_modelo.objects.get_or_create(
             email=email,
             defaults={
@@ -73,7 +75,10 @@ class Command(BaseCommand):
                 "first_name": nome,
             },
         )
-        usuario.username = username
+        usuario.username = usuario_modelo.objects.username_para_email(
+            email,
+            exclude_pk=usuario.pk,
+        )
         usuario.first_name = nome
         usuario.is_active = True
         usuario.set_password(senha)

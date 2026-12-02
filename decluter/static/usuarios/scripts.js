@@ -2,6 +2,7 @@ const tabEntrar = document.getElementById('tab-entrar');
 const tabCriar = document.getElementById('tab-criar');
 const groupName = document.getElementById('group-name');
 const groupConfirmarSenha = document.getElementById('group-confirmar-senha');
+const passwordHelp = document.getElementById('password-help');
 const submitBtn = document.getElementById('submit-btn');
 
 function mostrarEntrar() {
@@ -9,6 +10,7 @@ function mostrarEntrar() {
     tabCriar.classList.remove('active');
     groupName.classList.add('hidden');
     groupConfirmarSenha.classList.add('hidden');
+    passwordHelp.classList.add('hidden');
     submitBtn.textContent = 'Entrar';
     submitBtn.name = 'entrar';
     atualizarModoUrl(null);
@@ -19,6 +21,7 @@ function mostrarCriarConta() {
     tabEntrar.classList.remove('active');
     groupName.classList.remove('hidden');
     groupConfirmarSenha.classList.remove('hidden');
+    passwordHelp.classList.remove('hidden');
     submitBtn.textContent = 'Criar conta';
     submitBtn.name = 'criar_conta';
     atualizarModoUrl('cadastro');

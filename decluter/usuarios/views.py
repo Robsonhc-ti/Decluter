@@ -14,18 +14,27 @@ from .forms import AlterarSenhaForm, CadastroForm, PerfilForm
 
 def auth_view(request):
     erro = None
+    nome_completo = ""
+    email = ""
+    modo_cadastro = request.GET.get("modo") == "cadastro"
 
     if request.method == "POST":
+        nome_completo = request.POST.get("nome_completo", "")
+        email = request.POST.get("email", "")
         if "criar_conta" in request.POST:
+            modo_cadastro = True
             form = CadastroForm(request.POST)
             if form.is_valid():
                 usuario = form.save()
                 login(request, usuario)
                 return redirect("dashboard")
-            else:
-                erro = form.errors.as_text()
+            erro = "\n".join(
+                str(mensagem)
+                for erros in form.errors.values()
+                for mensagem in erros
+            )
         else:
-            email = request.POST.get("email")
+            email = email.strip().lower()
             senha = request.POST.get("password1")
             usuario = authenticate(request, username=email, password=senha)
             if usuario is not None:
@@ -34,7 +43,16 @@ def auth_view(request):
             else:
                 erro = "Email ou senha incorretos."
 
-    return render(request, "usuarios/auth.html", {"erro": erro})
+    return render(
+        request,
+        "usuarios/auth.html",
+        {
+            "erro": erro,
+            "nome_completo": nome_completo,
+            "email": email,
+            "modo_cadastro": modo_cadastro,
+        },
+    )
 
 
 @login_required

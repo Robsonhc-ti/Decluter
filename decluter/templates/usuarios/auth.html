@@ -20,38 +20,38 @@
             <p class="auth-subtitle">Feito por estudantes para estudantes</p>
 
             <div class="tabs" role="group" aria-label="Acesso à conta">
-                <button class="tab-btn active" type="button" id="tab-entrar">Entrar</button>
-                <button class="tab-btn" type="button" id="tab-criar">Criar conta</button>
+                <button class="tab-btn {% if not modo_cadastro %}active{% endif %}" type="button" id="tab-entrar">Entrar</button>
+                <button class="tab-btn {% if modo_cadastro %}active{% endif %}" type="button" id="tab-criar">Criar conta</button>
             </div>
+
+            {% if erro %}
+            <p class="erro-form" role="alert" aria-live="assertive">{{ erro }}</p>
+            {% endif %}
 
             <form id="auth-form" method="post">
                 {% csrf_token %}
-
-                {% if erro %}
-                <p class="erro-form" role="alert" aria-live="assertive">{{ erro }}</p>
-                {% endif %}
-
-                <div class="input-group hidden" id="group-name">
-                    <label for="username">Nome completo</label>
-                    <input type="text" id="username" name="username" placeholder="Seu nome completo">
+                <div class="input-group {% if not modo_cadastro %}hidden{% endif %}" id="group-name">
+                    <label for="nome-completo">Nome completo</label>
+                    <input type="text" id="nome-completo" name="nome_completo" placeholder="Seu nome completo" autocomplete="name" value="{{ nome_completo }}">
                 </div>
 
                 <div class="input-group">
                     <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" placeholder="nome@escola.com" required>
+                    <input type="email" id="email" name="email" placeholder="nome@escola.com" autocomplete="email" value="{{ email }}" required>
                 </div>
 
                 <div class="input-group">
                     <label for="password">Senha</label>
-                    <input type="password" id="password" name="password1" placeholder="Sua senha" required>
+                    <input type="password" id="password" name="password1" placeholder="Sua senha" autocomplete="new-password" required>
+                    <p id="password-help" class="input-help {% if not modo_cadastro %}hidden{% endif %}">Mínimo de 8 caracteres, com letra maiúscula e minúscula.</p>
                 </div>
 
-                <div class="input-group hidden" id="group-confirmar-senha">
+                <div class="input-group {% if not modo_cadastro %}hidden{% endif %}" id="group-confirmar-senha">
                     <label for="password2">Confirmar senha</label>
-                    <input type="password" id="password2" name="password2" placeholder="Repita sua senha">
+                    <input type="password" id="password2" name="password2" placeholder="Repita sua senha" autocomplete="new-password">
                 </div>
 
-                <button type="submit" class="submit-btn" id="submit-btn" name="entrar">Entrar</button>
+                <button type="submit" class="submit-btn" id="submit-btn" name="{% if modo_cadastro %}criar_conta{% else %}entrar{% endif %}">{% if modo_cadastro %}Criar conta{% else %}Entrar{% endif %}</button>
             </form>
         </div>
         <div class="auth-panel-shape auth-panel-shape-large" aria-hidden="true"></div>
