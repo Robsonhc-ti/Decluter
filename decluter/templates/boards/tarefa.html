@@ -1,8 +1,15 @@
 {% extends "base_app.html" %}
+{% load static %}
 
 {% block title %}{{ tarefa.titulo }} — Decluter{% endblock %}
 
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'boards/board.css' %}">
+{% endblock %}
+
 {% block content %}
+<div class="task-detail-page">
 {% if messages %}
 <ul class="mensagens">
     {% for m in messages %}
@@ -16,12 +23,12 @@
     <h1>{{ tarefa.titulo }}</h1>
 
     <div class="tarefa-acoes">
-        <a href="{% url 'boards:tarefa_editar' tarefa.id %}">Editar</a>
+        <a class="btn-secondary" href="{% url 'boards:tarefa_editar' tarefa.id %}">Editar</a>
         {% if eh_admin %}
         <form method="post" action="{% url 'boards:tarefa_excluir' tarefa.id %}"
               onsubmit="return confirm('Excluir esta tarefa? Essa ação não pode ser desfeita.');">
             {% csrf_token %}
-            <button type="submit">Excluir</button>
+            <button class="btn-secondary" type="submit">Excluir</button>
         </form>
         {% endif %}
     </div>
@@ -56,7 +63,8 @@
     <form method="post" action="{% url 'boards:comentario_criar' tarefa.id %}" class="comentario-form">
         {% csrf_token %}
         <textarea name="texto" rows="3" placeholder="Escreva um comentário" required></textarea>
-        <button type="submit">Comentar</button>
+        <button class="btn-primary" type="submit">Comentar</button>
     </form>
 </section>
+</div>
 {% endblock %}

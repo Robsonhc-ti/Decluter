@@ -2,6 +2,7 @@
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -33,11 +34,29 @@ def _exigir_admin(vinculo):
 
 @login_required
 def lista_view(request):
-    participacoes = (
+    participacoes = list(
         MembroProjeto.objects.filter(usuario=request.user)
         .select_related("projeto")
+        .annotate(
+            total_membros=Count("projeto__vinculos", distinct=True),
+            total_tarefas=Count(
+                "projeto__board__colunas__tarefas",
+                distinct=True,
+            ),
+            tarefas_concluidas=Count(
+                "projeto__board__colunas__tarefas",
+                filter=Q(projeto__board__colunas__concluida=True),
+                distinct=True,
+            ),
+        )
         .order_by("-projeto__criado_em")
     )
+    for participacao in participacoes:
+        participacao.progresso = (
+            round(participacao.tarefas_concluidas * 100 / participacao.total_tarefas)
+            if participacao.total_tarefas
+            else 0
+        )
     return render(request, "projetos/lista.html", {"participacoes": participacoes})
 
 

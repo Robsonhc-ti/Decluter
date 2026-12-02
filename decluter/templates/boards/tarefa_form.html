@@ -1,8 +1,15 @@
 {% extends "base_app.html" %}
+{% load static %}
 
 {% block title %}Editar tarefa — Decluter{% endblock %}
 
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'boards/board.css' %}">
+{% endblock %}
+
 {% block content %}
+<div class="task-edit-page">
 <header class="tarefa-cabecalho">
     <a href="{% url 'boards:tarefa_detalhe' tarefa.id %}">&larr; Voltar para a tarefa</a>
     <h1>Editar tarefa</h1>
@@ -11,7 +18,8 @@
 <form method="post" class="tarefa-editar-form">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Salvar</button>
-    <a href="{% url 'boards:tarefa_detalhe' tarefa.id %}">Cancelar</a>
+    <button class="btn-primary" type="submit">Salvar</button>
+    <a class="btn-secondary" href="{% url 'boards:tarefa_detalhe' tarefa.id %}">Cancelar</a>
 </form>
+</div>
 {% endblock %}

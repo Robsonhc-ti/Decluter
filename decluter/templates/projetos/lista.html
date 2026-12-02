@@ -1,10 +1,17 @@
 ﻿{% extends "base_app.html" %}
+{% load static ui_tags %}
 
 {% block title %}Projetos — Decluter{% endblock %}
 
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'projetos/projetos.css' %}">
+{% endblock %}
+
 {% block content %}
+<div class="projects-page">
 {% if messages %}
-<div role="alert" aria-live="polite">
+<div class="mensagens" role="alert" aria-live="polite">
     {% for message in messages %}
     <p>{{ message }}</p>
     {% endfor %}
@@ -13,30 +20,59 @@
 
 <div class="content-header">
     <div>
-        <h2>Projetos</h2>
-        <p class="content-subtitle">Trabalhos em grupo com sua turma</p>
+        <h1>Seus projetos de trabalho</h1>
     </div>
-    <a href="{% url 'projetos:criar' %}" class="btn-primary">+ Novo projeto</a>
+    <a href="{% url 'projetos:criar' %}" class="project-create" aria-label="Criar projeto">+</a>
 </div>
 
 {% if participacoes %}
-<div class="cards-grid">
+<div class="project-grid">
 {% for p in participacoes %}
-<div class="card-item">
-    <a href="{% url 'boards:detalhe' p.projeto.id %}">
-        <div class="card-item-titulo">{{ p.projeto.nome }}</div>
-        <div class="card-item-info">{{ p.get_papel_display }}</div>
-    </a>
+<article class="project-card">
+    <div class="project-card-top">
+        <a class="project-main" href="{% url 'boards:detalhe' p.projeto.id %}">
+            <span class="project-icon" style="--project-icon-color: {{ p.projeto.nome|cor_do_nome }}" aria-hidden="true">
+                <svg class="icone" width="22px" height="22px" viewBox="0 0 24 24" fill="none" focusable="false">
+                    <path d="M3.5 7.5h6l2 2H20.5v9h-17z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M3.5 7.5v-2h6l2 2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="project-copy">
+                <strong class="project-name">{{ p.projeto.nome }}</strong>
+                <span class="project-members">{{ p.total_membros }} membro{{ p.total_membros|pluralize }}</span>
+            </span>
+        </a>
+
     {% if p.eh_admin %}
-    <p>
-        <a href="{% url 'projetos:editar' p.projeto.id %}">Editar</a>
-        <a href="{% url 'projetos:excluir' p.projeto.id %}">Excluir</a>
-    </p>
+        <details class="project-menu">
+            <summary aria-label="Ações do projeto {{ p.projeto.nome }}">⋮</summary>
+            <div class="project-menu-items">
+                <a href="{% url 'projetos:editar' p.projeto.id %}">Editar</a>
+                <a href="{% url 'projetos:excluir' p.projeto.id %}">Excluir</a>
+            </div>
+        </details>
     {% endif %}
-</div>
+    </div>
+    <div class="project-progress">
+        <div class="project-progress-label">
+            <span>Progresso</span>
+            <strong>{{ p.progresso }}%</strong>
+        </div>
+        <div class="project-progress-track" role="progressbar"
+             aria-label="Progresso de {{ p.projeto.nome }}"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ p.progresso }}">
+            <span style="width: {{ p.progresso }}%"></span>
+        </div>
+    </div>
+</article>
 {% endfor %}
 </div>
 {% else %}
-<p class="content-subtitle">Você ainda não participa de nenhum projeto. Crie o primeiro!</p>
+<section class="project-empty">
+    <p>Você ainda não tem projetos. Crie o primeiro!</p>
+    <a href="{% url 'projetos:criar' %}" class="btn-primary">Criar projeto</a>
+</section>
 {% endif %}
+<div class="projects-clouds" aria-hidden="true"></div>
+</div>
 {% endblock %}

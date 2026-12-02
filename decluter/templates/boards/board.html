@@ -1,6 +1,12 @@
 ﻿{% extends "base_app.html" %}
+{% load static ui_tags %}
 
 {% block title %}{{ projeto.nome }} — Decluter{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'boards/board.css' %}">
+{% endblock %}
 
 {% block content %}
 {% if messages %}
@@ -18,17 +24,30 @@
     {% if projeto.descricao %}<p>{{ projeto.descricao }}</p>{% endif %}
 </header>
 
+<div class="board-scroll" aria-label="Quadro de tarefas">
 <div class="board">
     {% for coluna in colunas %}
     <section class="coluna" data-coluna-id="{{ coluna.id }}">
-        <h2>{{ coluna.nome }} <span class="coluna-contagem">({{ coluna.tarefas.all|length }})</span></h2>
+        <header class="coluna-cabecalho">
+            <h2>{{ coluna.nome }}</h2>
+            <span class="coluna-contagem" aria-label="{{ coluna.tarefas.all|length }} tarefas">{{ coluna.tarefas.all|length }}</span>
+        </header>
 
         {% for tarefa in coluna.tarefas.all %}
-        <article class="tarefa tarefa--{{ tarefa.prioridade }}">
+        <article class="tarefa tarefa--{{ tarefa.prioridade }}{% if coluna.concluida %} tarefa--concluida{% endif %}">
             <h3><a href="{% url 'boards:tarefa_detalhe' tarefa.id %}">{{ tarefa.titulo }}</a></h3>
-            <p class="tarefa-prioridade">Prioridade: {{ tarefa.get_prioridade_display }}</p>
-            {% if tarefa.prazo %}<p class="tarefa-prazo">Prazo: {{ tarefa.prazo|date:"d/m/Y" }}</p>{% endif %}
-            {% if tarefa.responsavel %}<p class="tarefa-responsavel">Responsável: {{ tarefa.responsavel.username }}</p>{% endif %}
+            <p class="tarefa-prioridade prioridade--{{ tarefa.prioridade }}">
+                <span class="sr-only">Prioridade: </span>{{ tarefa.get_prioridade_display }}
+            </p>
+            {% if tarefa.prazo %}<p class="tarefa-prazo"><span aria-hidden="true">◷</span> Prazo: {{ tarefa.prazo|date:"d/m/Y" }}</p>{% endif %}
+            <p class="tarefa-responsavel">
+                {% if tarefa.responsavel %}
+                <span class="responsavel-avatar" aria-hidden="true">{{ tarefa.responsavel.username|iniciais }}</span>
+                <span>Responsável: {{ tarefa.responsavel.username }}</span>
+                {% else %}
+                <span>Sem responsável</span>
+                {% endif %}
+            </p>
 
             <form method="post" action="{% url 'boards:tarefa_mover' tarefa.id %}" class="tarefa-mover">
                 {% csrf_token %}
@@ -37,7 +56,7 @@
                     <option value="{{ c.id }}" {% if c.id == tarefa.coluna_id %}selected{% endif %}>{{ c.nome }}</option>
                     {% endfor %}
                 </select>
-                <button type="submit">Mover</button>
+                <button class="btn-secondary" type="submit">Mover</button>
             </form>
         </article>
         {% empty %}
@@ -60,11 +79,12 @@
                 <option value="{{ m.id }}">{{ m.username }}</option>
                 {% endfor %}
             </select>
-            <button type="submit">Adicionar tarefa</button>
+            <button class="btn-primary" type="submit">Adicionar tarefa</button>
         </form>
     </section>
     {% empty %}
     <p>Este board ainda não tem colunas.</p>
     {% endfor %}
+</div>
 </div>
 {% endblock %}

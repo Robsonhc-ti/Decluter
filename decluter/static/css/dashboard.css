@@ -75,11 +75,6 @@
     padding: 16px;
 }
 
-.dash-box h3 {
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
 .dash-box-scroll {
     max-height: 180px;
     overflow-y: auto;
@@ -90,13 +85,15 @@
     justify-content: space-between;
     padding: 8px;
     border-radius: 6px;
-    text-decoration: none;
-    color: var(--text-primary);
+    color: var(--color-link);
     font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
 .dash-item:hover {
     background: var(--surface-1);
+    color: var(--color-link-hover);
 }
 
 .dash-item-meta {

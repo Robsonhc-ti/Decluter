@@ -70,3 +70,9 @@ def dashboard_view(request):
         "projetos_recentes": projetos_recentes,
         "cronogramas_em_andamento": cronogramas_em_andamento,
     })
+
+
+def home_view(request):
+    if request.user.is_authenticated:
+        return dashboard_view(request)
+    return render(request, "core/home.html")

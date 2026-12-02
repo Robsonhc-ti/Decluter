@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Decluter — Organização para estudantes{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="home-page">
+    <header class="home-header">
+        <a class="home-brand" href="{% url 'dashboard' %}" aria-label="Decluter — início">
+            <img src="{% static 'img/logo-decluter.png' %}" alt="">
+            <span class="home-brand-text">
+                <span class="home-brand-name">Decluter</span>
+                <span class="home-brand-caption">Organização &amp; Conhecimento</span>
+            </span>
+        </a>
+        <nav class="home-actions" aria-label="Acesso à conta">
+            <a class="btn-primary" href="{% url 'usuarios:auth' %}">ENTRAR</a>
+            <a class="btn-secondary" href="{% url 'usuarios:auth' %}?modo=cadastro">CRIAR CONTA</a>
+        </nav>
+    </header>
+
+    <main class="home-main">
+        <section class="home-copy">
+            <h1>Organize seus estudos e trabalhos em só um lugar</h1>
+            <p class="home-description">
+                Crie projetos, organize tarefas e gere cronogramas de estudo com inteligência artificial.
+            </p>
+            <p class="home-subtitle">Organização para estudantes</p>
+        </section>
+
+        <div class="home-art" aria-hidden="true">
+            <span class="home-art-frame"></span>
+            <span class="home-art-arch"></span>
+            <span class="home-art-dot"></span>
+            <span class="home-art-shape"></span>
+        </div>
+    </main>
+    <div class="home-footer" aria-hidden="true"></div>
+</div>
+{% endblock %}

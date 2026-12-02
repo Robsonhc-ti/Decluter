@@ -1,4 +1,4 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}Entrar — Decluter{% endblock %}
@@ -8,35 +8,36 @@
 {% endblock %}
 
 {% block body %}
-<main class="login-container">
+<main class="auth-page">
+    <section class="auth-panel" aria-labelledby="auth-titulo">
+        <div class="auth-form-wrapper">
+            <a class="auth-brand" href="{% url 'dashboard' %}" aria-label="Decluter — página inicial">
+                <img src="{% static 'img/logo-decluter.png' %}" alt="">
+                <span>Decluter</span>
+            </a>
 
-    <section class="login-form-side">
-        <div class="form-wrapper">
+            <h1 id="auth-titulo">Bem-vindo</h1>
+            <p class="auth-subtitle">Feito por estudantes para estudantes</p>
 
-            <div class="logo">
-                <span class="logo-icon"></span>
-                <h1>Decluter</h1>
+            <div class="tabs" role="group" aria-label="Acesso à conta">
+                <button class="tab-btn active" type="button" id="tab-entrar">Entrar</button>
+                <button class="tab-btn" type="button" id="tab-criar">Criar conta</button>
             </div>
 
-            <div class="tabs">
-                <button class="tab-btn active" id="tab-entrar">Entrar</button>
-                <button class="tab-btn" id="tab-criar">Criar conta</button>
-            </div>
-
-           <form id="auth-form" method="post">
+            <form id="auth-form" method="post">
                 {% csrf_token %}
 
                 {% if erro %}
-                    <p class="erro-form">{{ erro }}</p>
+                <p class="erro-form" role="alert" aria-live="assertive">{{ erro }}</p>
                 {% endif %}
 
                 <div class="input-group hidden" id="group-name">
-                    <label for="username">Nome</label>
-                    <input type="text" id="username" name="username" placeholder="Seu nome">
+                    <label for="username">Nome completo</label>
+                    <input type="text" id="username" name="username" placeholder="Seu nome completo">
                 </div>
 
                 <div class="input-group">
-                    <label for="email">Email</label>
+                    <label for="email">E-mail</label>
                     <input type="email" id="email" name="email" placeholder="nome@escola.com" required>
                 </div>
 
@@ -47,30 +48,25 @@
 
                 <div class="input-group hidden" id="group-confirmar-senha">
                     <label for="password2">Confirmar senha</label>
-                    <input type="password" id="password2" name="password2" placeholder="Repita a senha">
+                    <input type="password" id="password2" name="password2" placeholder="Repita sua senha">
                 </div>
 
                 <button type="submit" class="submit-btn" id="submit-btn" name="entrar">Entrar</button>
             </form>
-
-            <div class="form-footer" id="form-footer">
-                <p class="social-login">Ou continue com Google</p>
-            </div>
-
         </div>
+        <div class="auth-panel-shape auth-panel-shape-large" aria-hidden="true"></div>
+        <div class="auth-panel-shape auth-panel-shape-small" aria-hidden="true"></div>
     </section>
 
-    <section class="login-illustration-side">
-        <div class="skeleton-card">
-            <div class="skeleton-line long"></div>
-            <div class="skeleton-line short"></div>
+    <aside class="auth-brand-panel" aria-hidden="true">
+        <div class="auth-brand-art">
+            <span class="auth-art-shape auth-art-shape-one"></span>
+            <span class="auth-art-shape auth-art-shape-two"></span>
+            <img class="auth-brand-logo" src="{% static 'img/logo-decluter.png' %}" alt="">
+            <p class="auth-wordmark">DECLUTER</p>
+            <p class="auth-brand-caption">Organização &amp; Conhecimento</p>
         </div>
-        <div class="skeleton-card">
-            <div class="skeleton-line long"></div>
-            <div class="skeleton-line short"></div>
-        </div>
-    </section>
-
+    </aside>
 </main>
 {% endblock %}
 

@@ -11,6 +11,7 @@ function mostrarEntrar() {
     groupConfirmarSenha.classList.add('hidden');
     submitBtn.textContent = 'Entrar';
     submitBtn.name = 'entrar';
+    atualizarModoUrl(null);
 }
 
 function mostrarCriarConta() {
@@ -20,7 +21,24 @@ function mostrarCriarConta() {
     groupConfirmarSenha.classList.remove('hidden');
     submitBtn.textContent = 'Criar conta';
     submitBtn.name = 'criar_conta';
+    atualizarModoUrl('cadastro');
+}
+
+function atualizarModoUrl(modo) {
+    const parametros = new URLSearchParams(window.location.search);
+    if (modo) {
+        parametros.set('modo', modo);
+    } else {
+        parametros.delete('modo');
+    }
+    const consulta = parametros.toString();
+    const url = `${window.location.pathname}${consulta ? `?${consulta}` : ''}${window.location.hash}`;
+    window.history.replaceState(null, '', url);
 }
 
 tabEntrar.addEventListener('click', mostrarEntrar);
 tabCriar.addEventListener('click', mostrarCriarConta);
+
+if (new URLSearchParams(window.location.search).get('modo') === 'cadastro') {
+    mostrarCriarConta();
+}

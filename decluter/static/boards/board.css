@@ -1,0 +1,356 @@
+.board-cabecalho {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.board-cabecalho h1 {
+    grid-column: 1;
+    margin: 0;
+}
+
+.board-cabecalho > a:last-of-type {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.board-cabecalho p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.board-scroll {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0 0 var(--space-2);
+}
+
+.board {
+    display: flex;
+    min-width: max-content;
+    align-items: flex-start;
+    gap: var(--space-4);
+}
+
+.coluna {
+    display: grid;
+    width: 17.5rem;
+    flex: 0 0 17.5rem;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+}
+
+.coluna-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-1) var(--space-2);
+}
+
+.coluna-cabecalho h2 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.coluna-contagem {
+    display: inline-grid;
+    min-width: 1.65rem;
+    height: 1.65rem;
+    place-items: center;
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.tarefa {
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.tarefa h3 {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.tarefa-prioridade {
+    display: table;
+    margin: 0 0 var(--space-2);
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.prioridade--baixa {
+    background: var(--color-pastel-green);
+}
+
+.prioridade--media {
+    background: var(--color-pastel-blue);
+}
+
+.prioridade--alta {
+    background: var(--color-pastel-peach);
+}
+
+.prioridade--urgente {
+    background: var(--color-pastel-pink);
+}
+
+.tarefa-prazo,
+.tarefa-responsavel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-2) 0;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+}
+
+.responsavel-avatar {
+    display: inline-grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-pastel-lilac);
+    color: var(--color-text);
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.tarefa--concluida {
+    border-color: var(--color-pastel-green);
+    background: var(--color-pastel-green);
+}
+
+.tarefa--concluida h3 {
+    color: var(--color-text);
+}
+
+.coluna-vazia {
+    margin: 0;
+    padding: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.tarefa-mover {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.tarefa-mover select {
+    min-width: 0;
+    flex: 1;
+    padding: var(--space-2);
+    font-size: 0.82rem;
+}
+
+.tarefa-mover .btn-secondary {
+    min-height: 2.35rem;
+    padding: var(--space-2);
+    font-size: 0.82rem;
+}
+
+.tarefa-form {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+}
+
+.tarefa-form input,
+.tarefa-form select {
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-2);
+    font-size: 0.82rem;
+}
+
+.tarefa-form .btn-primary {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: var(--space-2);
+    font-size: 0.82rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.task-detail-page,
+.task-edit-page {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 52rem;
+}
+
+.tarefa-cabecalho,
+.tarefa-detalhes,
+.comentarios,
+.tarefa-editar-form {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.tarefa-cabecalho h1 {
+    margin: var(--space-2) 0 var(--space-3);
+}
+
+.tarefa-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.tarefa-acoes form {
+    margin: 0;
+}
+
+.tarefa-detalhes p {
+    margin: 0 0 var(--space-3);
+}
+
+.tarefa-detalhes h2,
+.comentarios h2 {
+    margin: var(--space-4) 0 var(--space-3);
+    font-size: 1.25rem;
+}
+
+.comentario {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.comentario p {
+    margin: 0 0 var(--space-2);
+}
+
+.comentario-autor {
+    font-weight: 600;
+}
+
+.comentario-data {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.comentario-form {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.comentario-form textarea {
+    width: 100%;
+}
+
+.tarefa-editar-form > p {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+}
+
+.tarefa-editar-form > p > label {
+    display: block;
+}
+
+.tarefa-editar-form > p > input,
+.tarefa-editar-form > p > select,
+.tarefa-editar-form > p > textarea {
+    width: 100%;
+}
+
+.tarefa-editar-form .helptext {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+}
+
+.task-edit-page .tarefa-cabecalho {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.task-edit-page .tarefa-cabecalho h1 {
+    margin-top: var(--space-3);
+}
+
+@media (max-width: 767px) {
+    .board-cabecalho {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .board-cabecalho h1,
+    .board-cabecalho > a:last-of-type,
+    .board-cabecalho p {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .board-scroll {
+        overflow: visible;
+        padding: 0;
+    }
+
+    .board {
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+    }
+
+    .coluna {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    .tarefa-cabecalho,
+    .tarefa-detalhes,
+    .comentarios,
+    .tarefa-editar-form {
+        padding: var(--space-4);
+    }
+}

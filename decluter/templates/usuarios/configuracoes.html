@@ -15,28 +15,30 @@
     <h1>Configurações</h1>
 </header>
 
-<section id="perfil" aria-labelledby="perfil-titulo">
-    <h2 id="perfil-titulo">Perfil</h2>
-    <form method="post" action="#perfil">
-        {% csrf_token %}
-        {{ perfil_form.as_p }}
-        <button type="submit" name="salvar_perfil">Salvar perfil</button>
-    </form>
-</section>
+<div class="configuracoes-lista">
+    <section id="perfil" class="configuracoes-card" aria-labelledby="perfil-titulo">
+        <h2 id="perfil-titulo">Perfil</h2>
+        <form method="post" action="#perfil">
+            {% csrf_token %}
+            {{ perfil_form.as_p }}
+            <button class="btn-primary" type="submit" name="salvar_perfil">Salvar perfil</button>
+        </form>
+    </section>
 
-<section id="seguranca" aria-labelledby="seguranca-titulo">
-    <h2 id="seguranca-titulo">Segurança</h2>
-    <form method="post" action="#seguranca">
-        {% csrf_token %}
-        {{ senha_form.as_p }}
-        <button type="submit" name="alterar_senha">Alterar senha</button>
-    </form>
-</section>
+    <section id="seguranca" class="configuracoes-card" aria-labelledby="seguranca-titulo">
+        <h2 id="seguranca-titulo">Segurança</h2>
+        <form method="post" action="#seguranca">
+            {% csrf_token %}
+            {{ senha_form.as_p }}
+            <button class="btn-primary" type="submit" name="alterar_senha">Alterar senha</button>
+        </form>
+    </section>
 
-<section aria-labelledby="aparencia-titulo">
-    <h2 id="aparencia-titulo">Aparência</h2>
-    <button id="alternar-tema" type="button">Alternar modo claro/escuro</button>
-</section>
+    <section class="configuracoes-card" aria-labelledby="aparencia-titulo">
+        <h2 id="aparencia-titulo">Aparência</h2>
+        <button class="btn-secondary" id="alternar-tema" type="button">Alternar modo claro/escuro</button>
+    </section>
+</div>
 {% endblock %}
 
 {% block extra_js %}
